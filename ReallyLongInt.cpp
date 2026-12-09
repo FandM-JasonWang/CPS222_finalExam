@@ -22,28 +22,41 @@ ReallyLongInt::ReallyLongInt()
 ReallyLongInt::ReallyLongInt(long long num)
 {
    isNeg = false;
+   unsigned long long u;
    if(num < 0)
    {
       isNeg = true;
-      num = -num;
-   }
-
-   if(num == 0)
-   {
-      numDigits = 1;
+      u = 0ULL - static_cast<unsigned long long>(num);
    }
    else
    {
-      numDigits = log10(num) + 1;
+      u = static_cast<unsigned long long>(num);
    }
+
+   if(u == 0)
+   {
+      numDigits = 1;
+      unsigned* d = new unsigned[1];
+      d[0] = 0;
+      digits = d;
+      return;
+   }
+
+   unsigned long long tmp = u;
+   numDigits = 0;
+   while(tmp > 0)
+   {
+      numDigits++;
+      tmp /= 10;
+   }
+
+   unsigned* d = new unsigned[numDigits];
    for(unsigned i = 0; i < numDigits; i++)
    {
-      unsigned* d = new unsigned[numDigits - i];
-      d[numDigits - i - 1] = num % 10;
-      num /= 10;
-      digits = d;
+      d[numDigits - i - 1] = u % 10;
+      u /= 10;
    }
-   
+   digits = d;
 }
 
 ReallyLongInt::ReallyLongInt(const string& numString)
