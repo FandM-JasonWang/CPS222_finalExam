@@ -135,8 +135,8 @@ void ReallyLongInt::removeLeadingZeros(unsigned* x, unsigned& xSize) const
 
 ReallyLongInt::~ReallyLongInt()
 {
+   delete[] this->digits;
    this->digits = nullptr;
-   delete this->digits;
 }
 
 bool ReallyLongInt::absGreater(const ReallyLongInt& other) const
