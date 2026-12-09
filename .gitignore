@@ -1,0 +1,34 @@
+# Compiled object files and executables
+*.o
+*.out
+decrypt
+encrypt
+keygen
+ReallyLongIntTests
+numberTheoryTests
+samples/fileio
+
+# Coverage and debug artifacts
+*.gcda
+*.gcno
+*.gcov
+*.info
+coverage/
+*.dSYM/
+core
+vgcore.*
+
+# Generated keys and encrypted/decrypted test outputs
+*.key
+*_enc*
+*_dec*
+*.enc
+*.dec
+
+# Editor, backup, and OS temporary files
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+.DS_Store
